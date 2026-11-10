@@ -56,13 +56,11 @@ export async function generateMetadata({
     };
   }
 
-  const postUrl = post.externalUrl
-    ? post.externalUrl
-    : `${siteUrl}/blog/${post.slug}`;
+  const postUrl = post.externalUrl || (siteUrl ? `${siteUrl}/blog/${post.slug}` : undefined);
   // Fall back to the site-wide generated image (app/opengraph-image.tsx)
   const ogImages = [
     {
-      url: post.ogImage || "/opengraph-image",
+      url: post.ogImage || "/og-image.svg",
       width: 1200,
       height: 630,
       alt: post.title,
@@ -71,15 +69,15 @@ export async function generateMetadata({
 
   return {
     title: post.title,
-    description: post.excerpt || "Read this blog post by Adithya S Kolavi.",
+    description: post.excerpt || `Read this blog post by ${RESUME_DATA.name}.`,
     keywords: post.tags
-      ? [...post.tags, "blog", "Adithya S Kolavi"]
-      : ["blog", "Adithya S Kolavi"],
+      ? [...post.tags, "blog", RESUME_DATA.name]
+      : ["blog", RESUME_DATA.name],
     openGraph: {
       title: post.title,
       description: post.excerpt || "",
-      url: postUrl,
-      siteName: "Adithya S Kolavi's Blog",
+      ...(postUrl ? { url: postUrl } : {}),
+      siteName: `${RESUME_DATA.name} | Blog`,
       images: ogImages,
       locale: "en_US",
       type: "article", // Use 'article' type for blog posts
@@ -90,12 +88,9 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt || "",
-      creator: "@adithya_s_k",
       images: ogImages.map((image) => image.url),
     },
-    alternates: {
-      canonical: postUrl,
-    },
+    ...(postUrl ? { alternates: { canonical: postUrl } } : {}),
   };
 }
 

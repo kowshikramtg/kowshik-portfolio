@@ -12,37 +12,32 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Blog",
     description:
-      "Guides, articles, and talks by Adithya S Kolavi on RL environments, post-training, multilingual and multimodal AI, and open-source machine learning.",
+      "Technical writing by Kowshik T G on machine learning, optimization and speech recognition.",
     keywords: [
-      "Adithya S Kolavi",
+      "Kowshik T G",
       "blog",
-      "RL environments",
-      "reinforcement learning",
-      "post-training",
-      "LLM fine-tuning",
-      "talks",
+      "machine learning",
+      "optimization",
+      "speech recognition",
     ],
     openGraph: {
-      title: "Blog | Adithya S Kolavi",
+      title: "Blog | Kowshik T G",
       description:
-        "Guides, articles, and talks on RL environments, post-training, and open-source AI.",
-      url: `${siteUrl}/blog`,
-      siteName: "Adithya S Kolavi's Blog",
-      images: ["/opengraph-image"],
+        "Technical writing on machine learning, optimization and speech recognition.",
+      ...(siteUrl ? { url: `${siteUrl}/blog` } : {}),
+      siteName: "Kowshik T G",
+      images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "Kowshik T G" }],
       locale: "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Blog | Adithya S Kolavi",
+      title: "Blog | Kowshik T G",
       description:
-        "Guides, articles, and talks on RL environments, post-training, and open-source AI.",
-      creator: "@adithya_s_k",
-      images: ["/opengraph-image"],
+        "Technical writing on machine learning, optimization and speech recognition.",
+      images: ["/og-image.svg"],
     },
-    alternates: {
-      canonical: `${siteUrl}/blog`,
-    },
+    ...(siteUrl ? { alternates: { canonical: `${siteUrl}/blog` } } : {}),
   };
 }
 

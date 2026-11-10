@@ -16,6 +16,7 @@ import { AchievementsNewsSection } from "@/components/achievements-news";
 import { HoverNavbar } from "@/components/hover-navbar";
 import { BlogCard } from "@/components/blog-card";
 import { WorkTimeline } from "@/components/work-timeline";
+import { InteractiveSkills } from "@/components/interactive-skills";
 import { HyperText } from "@/components/magicui/hyper-text";
 import { AboutMeMorph } from "@/components/about-me-morph";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -138,7 +139,8 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
   const { repos, loading } = useRepositories(initialRepos);
 
   const commandLinks = [
-    { url: RESUME_DATA.personalWebsiteUrl, title: "Personal Website" },
+    { url: "/", title: "Home" },
+    { url: "/research", title: "AI/ML Research" },
     { url: "/blog", title: "Blog" },
     ...RESUME_DATA.contact.social.map((social) => ({
       url: social.url,
@@ -256,7 +258,7 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
         </Section>
 
         <Section id="work" className="scroll-mt-16">
-          <SectionHeading title="Work Experience" />
+          <SectionHeading title="Experience & Contributions" />
           <WorkTimeline experiences={RESUME_DATA.work} />
         </Section>
 
@@ -266,9 +268,7 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
           loading={loading}
         />
 
-        {RESUME_DATA.publications.length > 0 && (
-          <PublishedWorkSection publications={RESUME_DATA.publications} />
-        )}
+        <PublishedWorkSection publications={RESUME_DATA.publications} />
 
         {RESUME_DATA.achievements.length > 0 && (
           <AchievementsNewsSection achievements={RESUME_DATA.achievements} />
@@ -276,8 +276,8 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
 
         <Section id="blog" className="scroll-mt-16">
           <SectionHeading
-            title="Latest Writing & Talks"
-            subtitle="Guides, articles, and talks on RL environments and open AI"
+            title="Technical Writing"
+            subtitle="Articles on machine learning, optimization and speech AI"
             action={
               <Button
                 variant="ghost"
@@ -306,7 +306,7 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
         </Section>
 
         <Section id="projects" className="print-force-new-page scroll-mt-16">
-          <SectionHeading title="Research Projects" />
+          <SectionHeading title="Selected Projects" />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2">
             {RESUME_DATA.researchProjects.map((project) => (
               <ProjectCard
@@ -318,6 +318,11 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
               />
             ))}
           </div>
+        </Section>
+
+        <Section id="skills" className="scroll-mt-16">
+          <SectionHeading title="Technical Skills" />
+          <InteractiveSkills skills={[...RESUME_DATA.skills]} />
         </Section>
 
         <Section id="education" className="scroll-mt-16">

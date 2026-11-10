@@ -5,79 +5,68 @@ import { HomePage } from "@/components/home-page";
 
 export const revalidate = 21600; // 6 hours: keeps GitHub star counts fresh
 
+const siteUrl = RESUME_DATA.personalWebsiteUrl;
+
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
 };
 
-const siteUrl = RESUME_DATA.personalWebsiteUrl;
+const person = {
+  "@type": "Person",
+  name: RESUME_DATA.name,
+  email: `mailto:${RESUME_DATA.contact.email}`,
+  description: RESUME_DATA.summary,
+  ...(siteUrl
+    ? {
+        "@id": `${siteUrl}/#person`,
+        url: siteUrl,
+        image: `${siteUrl}${RESUME_DATA.avatarUrl}`,
+      }
+    : {}),
+  alumniOf: RESUME_DATA.education.map((education) => ({
+    "@type": "CollegeOrUniversity",
+    name: education.school,
+  })),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Large Language Models",
+    "Agentic AI",
+    "Speech AI",
+    "Backend Engineering",
+    "Software Engineering",
+  ],
+  sameAs: RESUME_DATA.contact.social.map((social) => social.url),
+};
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: RESUME_DATA.name,
-      alternateName: ["Adithya Kolavi", "Adithya S K"],
-      url: siteUrl,
-      image: `${siteUrl}${RESUME_DATA.avatarUrl}`,
-      email: `mailto:${RESUME_DATA.contact.email}`,
-      jobTitle: "Research Engineer",
-      description: RESUME_DATA.summary,
-      worksFor: [
+  "@graph": siteUrl
+    ? [
+        person,
         {
-          "@type": "Organization",
-          name: "Hugging Face",
-          url: "https://huggingface.co",
+          "@type": "WebSite",
+          "@id": `${siteUrl}/#website`,
+          url: siteUrl,
+          name: RESUME_DATA.name,
+          description: RESUME_DATA.about,
+          publisher: { "@id": `${siteUrl}/#person` },
+          inLanguage: "en",
         },
         {
-          "@type": "Organization",
-          name: "CognitiveLab",
-          url: "https://www.cognitivelab.in",
+          "@type": "ProfilePage",
+          "@id": `${siteUrl}/#profile`,
+          url: siteUrl,
+          mainEntity: { "@id": `${siteUrl}/#person` },
+          isPartOf: { "@id": `${siteUrl}/#website` },
         },
-      ],
-      alumniOf: RESUME_DATA.education.map((education) => ({
-        "@type": "CollegeOrUniversity",
-        name: education.school,
-      })),
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Bengaluru",
-        addressCountry: "IN",
-      },
-      knowsAbout: [
-        "Reinforcement Learning",
-        "RL Environments",
-        "Post-training",
-        "Large Language Models",
-        "Vision-Language Models",
-        "Multilingual AI",
-        "Document AI",
-        "Open Source Software",
-      ],
-      sameAs: [
-        ...RESUME_DATA.contact.social.map((social) => social.url),
-        "https://huggingface.co/AdithyaSK",
-        "https://adithyask.medium.com",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: RESUME_DATA.name,
-      description: RESUME_DATA.about,
-      publisher: { "@id": `${siteUrl}/#person` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${siteUrl}/#profile`,
-      url: siteUrl,
-      mainEntity: { "@id": `${siteUrl}/#person` },
-      isPartOf: { "@id": `${siteUrl}/#website` },
-    },
-  ],
+      ]
+    : [person],
 };
 
 export default async function Page() {

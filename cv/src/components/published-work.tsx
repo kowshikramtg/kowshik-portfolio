@@ -65,7 +65,7 @@ const PublishedWorkCard: React.FC<PublishedWorkCardProps> = ({
   // Default citation if none provided
   const citationText =
     publication.citation ||
-    `Kolavi, A. S. (${publication.date}). ${publication.title}. ${publication.publisher}.`;
+    `${publication.date}. ${publication.title}. ${publication.publisher}.`;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(citationText);
@@ -241,9 +241,14 @@ export const PublishedWorkSection: React.FC<PublishedWorkSectionProps> = ({
     <Section className="scroll-mt-16" id="publications">
       <SectionHeading
         title="Publications"
-        subtitle="Papers at ICCV, NAACL, AAAI, NeurIPS, CVPR, and CHI venues"
+        subtitle="Research papers and academic publications"
       />
       <div className="flex flex-col gap-3">
+        {publications.length === 0 && (
+          <p className="py-2 text-sm text-muted-foreground">
+            No publications to list yet.
+          </p>
+        )}
         <AnimatePresence>
           {visiblePublications.map((pub, index) => (
             <PublishedWorkCard

@@ -10,7 +10,13 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { CalendarIcon, Clock, ArrowUpRight } from "lucide-react";
+import {
+  CalendarIcon,
+  Clock,
+  ArrowUpRight,
+  Heart,
+  MessageCircle,
+} from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +31,8 @@ export interface BlogPost {
   readingTime: string;
   published: boolean;
   ogImage?: string; // Add optional ogImage property
+  clapCount?: number;
+  responseCount?: number;
 }
 
 interface BlogCardProps {
@@ -81,10 +89,37 @@ export const BlogCard = ({ post, variant = "default" }: BlogCardProps) => {
             )}
           </div>
 
-          <h3 className="text-lg font-semibold leading-tight transition-colors duration-200 group-hover:text-primary">
-            {post.title}
-            <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 -translate-y-1 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100" />
-          </h3>
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="text-lg font-semibold leading-tight transition-colors duration-200 group-hover:text-primary">
+              {post.title}
+              <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 -translate-y-1 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100" />
+            </h3>
+            {(post.clapCount !== undefined ||
+              post.responseCount !== undefined) && (
+              <div className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
+                {post.clapCount !== undefined && (
+                  <span
+                    className="inline-flex items-center gap-1"
+                    aria-label={`${post.clapCount} claps`}
+                    title="Claps"
+                  >
+                    <Heart className="h-3.5 w-3.5" />
+                    {post.clapCount}
+                  </span>
+                )}
+                {post.responseCount !== undefined && (
+                  <span
+                    className="inline-flex items-center gap-1"
+                    aria-label={`${post.responseCount} comments`}
+                    title="Comments"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {post.responseCount}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
         </CardHeader>
 
         <CardContent className="flex-grow p-5 pt-0">

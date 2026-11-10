@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { RESUME_DATA } from "@/data/resume-data";
+import { getAllBlogPosts } from "@/lib/mdx";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = RESUME_DATA.personalWebsiteUrl;
-  const latestPost = RESUME_DATA.blogs[0]?.date;
+  if (!siteUrl) return [];
+
+  const blogPosts = getAllBlogPosts();
+  const latestPost = blogPosts[0]?.date;
 
   // Only posts hosted on this site; external posts live on their own domains
-  const internalPosts = RESUME_DATA.blogs.filter(
-    (post) => post.published && !("externalUrl" in post),
-  );
+  const internalPosts = blogPosts.filter((post) => !post.externalUrl);
 
   return [
     {
@@ -24,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/cognitivelab`,
+      url: `${siteUrl}/research`,
       changeFrequency: "monthly",
       priority: 0.7,
     },
