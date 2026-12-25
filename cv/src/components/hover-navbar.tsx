@@ -11,6 +11,7 @@ import {
   CodeIcon,
   FileTextIcon,
   CommandIcon,
+  FlaskConicalIcon,
 } from "lucide-react";
 import { cn, scrollToSection } from "@/lib/utils";
 import {
@@ -55,7 +56,16 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
       icon: <BriefcaseIcon className="h-5 w-5" />,
       href: "#work",
     },
-    { name: "Blog", icon: <BookOpenIcon className="h-5 w-5" />, href: "/blog" },
+    {
+      name: "Research",
+      icon: <FlaskConicalIcon className="h-5 w-5" />,
+      href: "/research",
+    },
+    {
+      name: "Writing",
+      icon: <BookOpenIcon className="h-5 w-5" />,
+      href: "/blog",
+    },
     {
       name: "Projects",
       icon: <CodeIcon className="h-5 w-5" />,

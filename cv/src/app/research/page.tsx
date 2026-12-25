@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookmarkCard } from "@/components/bookmark-card";
-import { BlogNavbar } from "@/components/blog-navbar";
+import { SiteNav } from "@/components/site-nav";
 import { RESUME_DATA } from "@/data/resume-data";
 
 const roboto = Roboto({
@@ -121,9 +121,9 @@ const itemVariants = {
 
 export default function AIResearchPage() {
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-16">
+    <main id="main" className="container mx-auto max-w-5xl px-4 py-16">
       <div className="mb-12">
-        <BlogNavbar />
+        <SiteNav />
       </div>
 
       <Link href="/" className="mb-8 inline-block">
@@ -413,6 +413,6 @@ export default function AIResearchPage() {
           ))}
         </div>
       </motion.section>
-    </div>
+    </main>
   );
 }

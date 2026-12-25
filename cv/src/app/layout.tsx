@@ -89,6 +89,9 @@ export default function RootLayout({
     <html lang="en" className={inter.className}>
       <body>
         <PostHogProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
           {children}
           <Analytics />
         </PostHogProvider>

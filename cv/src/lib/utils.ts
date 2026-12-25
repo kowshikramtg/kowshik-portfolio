@@ -11,7 +11,9 @@ export function scrollToSection(id: string) {
     const offsetTop = element.getBoundingClientRect().top + window.pageYOffset;
     window.scrollTo({
       top: offsetTop - 20, // Adding a small offset for better visibility
-      behavior: "smooth"
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BlogNavbar } from "@/components/blog-navbar";
+import { SiteNav } from "@/components/site-nav";
 import { Badge } from "./ui/badge";
 import { CalendarIcon, Clock, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -33,9 +33,9 @@ export function BlogPostUI({
   })();
 
   return (
-    <div className="container mx-auto mb-16 mt-12 max-w-4xl px-4 pb-24">
+    <main id="main" className="container mx-auto mb-16 mt-12 max-w-4xl px-4 pb-24">
       <div className="mb-12">
-        <BlogNavbar />
+        <SiteNav />
       </div>
 
       <article>
@@ -104,6 +104,6 @@ export function BlogPostUI({
           </Link>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

@@ -149,7 +149,7 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
   ];
 
   return (
-    <main className="container relative mx-auto px-4 pb-32 pt-8 sm:px-6 md:px-12 md:pt-16 print:p-12">
+    <main id="main" className="container relative mx-auto px-4 pb-32 pt-8 sm:px-6 md:px-12 md:pt-16 print:p-12">
       <HoverNavbar links={commandLinks} />
       <div
         id="top"
