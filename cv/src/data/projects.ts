@@ -52,6 +52,7 @@ export const FLAGSHIP: Flagship[] = [
     caveat:
       "Research prototype. Components exist and several are evaluated; the speech-to-reasoner-to-speech path is proposed, not built.",
     repo: "https://github.com/Imkumar80/KannadaSLM",
+    page: "/work/kannada-slm",
   },
   {
     slug: "webmind",
