@@ -42,9 +42,9 @@ Primary sources were read directly: the public GitHub API (PRs, reviews, comment
 
 ## 2. Kannada_SLM (`Imkumar80/KannadaSLM`, public)
 
-Collaborative repository. Commit authorship (git): `first_module/` 8 commits — **6 `kowshikramtg`, 2 repo owner**; `third_module/` 2 commits — **both repo owner**; `Kannada_SLM/` (CPT/SFT/tokenizer work) — repo owner and `Kumar R Shet`, 1 commit `kowshikramtg`; `paper/` — repo owner.
+Collaborative repository. Commit authorship (git, see note): `first_module/` 8 commits — **6 `kowshikramtg`, 2 repo owner**; `third_module/` 2 commits — **both repo owner**; `Kannada_SLM/` (CPT/SFT/tokenizer work) — repo owner and `Kumar R Shet`, 1 commit `kowshikramtg`; `paper/` — repo owner.
 
-> **Open attribution question.** The contribution record states `first_module/` and `third_module/` are fully the author's. Git history supports this for `first_module` (75% of commits) but shows `third_module` commits pushed from the repo owner's account. The site states scope ("worked on Modules 1 and 3") without per-line authorship and names the repository owner. Needs the author's confirmation before any "sole author" wording.
+> **Attribution note (resolved by author statement, 25 Dec 2026).** The author states they personally implemented all of `first_module/` and `third_module/`, working on a teammate's computer that was signed in to the teammate's GitHub account, so some commits carry that account. Git metadata therefore does **not** independently verify authorship of these modules (it shows `first_module/` 6 of 8 commits from the author's account and `third_module/` 2 of 2 from the teammate's account); the attribution rests on the author's confirmation. The site credits Modules 1 and 3 to the author and does not mention the teammate's account.
 
 ### Module 1 — voice input and speech representations (status: research prototype)
 
@@ -135,3 +135,8 @@ WebMind, Recruiter-Engine, resonance_ai (1 star; CV: "50+ users" — **not verif
 
 Run on 25 Dec 2026, Python 3.13, fresh venv, `pip install -e ".[dev]"`, commit `013444a`: `pytest -m security`: **259 passed, 3 skipped** (the 3 skips are POSIX-only filesystem capability tests on Windows; CI runs them on Linux), 130 s. Full suite (`pytest -q`): **758 passed, 46 skipped, 0 failed** of 804 collected, 473 s. JavaScript tests were counted (35) but not executed (no space for `npm install` on the build drive).
 
+
+
+## 9. Résumé PDF
+
+`cv/public/Kowshik_T_G_Resume.pdf` was replaced on 25 Dec 2026 with the author's supplied `Kowshik_CV_AIML_a_.pdf` (byte-identical copy). That résumé still contains items this register marks **not verified or contradicted**: WebMind OpenTelemetry/Prometheus/Redis/Celery and the 156/35/51 test counts, HIE "350ms at p95" and "NDCG@10 of 9.6s", Resonance AI "50+ users", and the TourEase/MindCare wording. The website does not repeat them.

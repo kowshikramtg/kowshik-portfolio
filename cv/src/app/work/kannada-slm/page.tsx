@@ -62,10 +62,10 @@ export default function KannadaSlmPage() {
       <CaseStudyHeader
         eyebrow="Research · Speech AI · Kannada"
         title="Kannada_SLM"
-        lede="A modular route to a voice-first Kannada assistant: understand speech from audio representations rather than transcripts alone, then respond in speech. I worked on the input side (Module 1) and on Kannada TTS adaptation (Module 3). The pieces are built and partly measured; they are not yet connected end to end."
+        lede="A modular route to a voice-first Kannada assistant: understand speech from audio representations rather than transcripts alone, then respond in speech. I implemented the input side (Module 1) and the Kannada TTS adaptation (Module 3). The pieces are built and partly measured; they are not yet connected end to end."
         status={["implemented", "evaluated", "in-progress"]}
         meta={[
-          { label: "Scope", value: "Modules 1 and 3" },
+          { label: "My implementation", value: "Modules 1 and 3" },
           { label: "Period", value: "Sep – Nov 2026" },
           { label: "Evidence snapshot", value: "12 Nov 2026" },
           {
@@ -96,14 +96,13 @@ export default function KannadaSlmPage() {
 
       <CsSection id="contribution" title="My contribution">
         <P>
-          The repository is collaborative and owned by{" "}
-          <ExternalLink href="https://github.com/Imkumar80">Imkumar80</ExternalLink>
-          . My scope is <code className="font-mono text-sm">first_module/</code>{" "}
-          and <code className="font-mono text-sm">third_module/</code>. The
+          The repository is a collaborative project. I personally implemented{" "}
+          <code className="font-mono text-sm">first_module/</code> and{" "}
+          <code className="font-mono text-sm">third_module/</code>. The
           language-model work in <code className="font-mono text-sm">Kannada_SLM/</code>{" "}
           (continued pre-training, SFT, tokenizer study) and the{" "}
-          <code className="font-mono text-sm">paper/</code> protocol are outside
-          it.
+          <code className="font-mono text-sm">paper/</code> protocol belong to
+          teammates and are outside my scope.
         </P>
         <ul className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
           <li className="space-y-1">
@@ -124,11 +123,8 @@ export default function KannadaSlmPage() {
           </li>
         </ul>
         <Note>
-          Git history for these directories is mixed: six of eight commits in{" "}
-          <code className="font-mono">first_module/</code> are from my account;
-          the <code className="font-mono">third_module/</code> commits were
-          pushed from the repository owner&rsquo;s account. Svara-TTS v1 is a
-          third-party base model, not my work.
+          Svara-TTS v1, the base model for Module 3, is a third-party model and
+          not my work.
         </Note>
       </CsSection>
 
