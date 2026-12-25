@@ -19,6 +19,8 @@ import { IdentityStrip } from "@/components/identity-strip";
 import { FlagshipList } from "@/components/flagship-list";
 import { MoreWork } from "@/components/more-work";
 import { FLAGSHIP, OTHER_PROJECTS } from "@/data/projects";
+import { MILESTONES } from "@/data/research";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
 
 const INTRO_SEEN_KEY = "intro-seen";
@@ -237,6 +239,35 @@ export function HomePage() {
               </motion.div>
             ))}
           </div>
+        </Section>
+
+        <Section id="research" className="scroll-mt-16">
+          <SectionHeading
+            title="Research and IP"
+            action={
+              <Button variant="ghost" size="sm" asChild className="shrink-0 text-sm font-medium">
+                <Link href="/research" className="inline-flex items-center gap-1">
+                  Details
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </Button>
+            }
+          />
+          <ul className="divide-y divide-border border-y border-border">
+            {MILESTONES.map((m) => (
+              <li key={m.id} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[8rem_1fr]">
+                <div>
+                  <StatusBadge status={m.status} />
+                </div>
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-sm font-medium">{m.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {m.kind === "Paper" ? "IEEE ACOIT 2027 · not yet published" : "Copyright Office, Government of India · Computer Software"}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="open-source" className="scroll-mt-16">

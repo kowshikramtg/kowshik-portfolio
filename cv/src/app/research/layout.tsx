@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { RESUME_DATA } from "@/data/resume-data";
 
 const description =
-  "Notes on neural networks, optimization and ongoing speech-AI research by Kowshik T G.";
+  "Accepted IEEE paper, registered copyright and ongoing Kannada speech research by Kowshik T G, with the exact status of each.";
 
 export const metadata: Metadata = {
-  title: "AI/ML Research & Technical Exploration",
+  title: "Research and intellectual property",
   description,
   ...(RESUME_DATA.personalWebsiteUrl
     ? { alternates: { canonical: "/research" } }
     : {}),
   openGraph: {
-    title: "AI/ML Research & Technical Exploration | Kowshik T G",
+    title: "Research and intellectual property | Kowshik T G",
     description,
     ...(RESUME_DATA.personalWebsiteUrl ? { url: "/research" } : {}),
     images: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    title: "AI/ML Research & Technical Exploration | Kowshik T G",
+    title: "Research and intellectual property | Kowshik T G",
     description,
     images: ["/og-image.svg"],
   },
