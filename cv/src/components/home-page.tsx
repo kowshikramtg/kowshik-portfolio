@@ -19,6 +19,7 @@ import { IdentityStrip } from "@/components/identity-strip";
 import { FlagshipList } from "@/components/flagship-list";
 import { MoreWork } from "@/components/more-work";
 import { FLAGSHIP, OTHER_PROJECTS } from "@/data/projects";
+import { ACTIVITIES, PROFILES } from "@/data/footprint";
 import { MILESTONES } from "@/data/research";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
@@ -308,6 +309,38 @@ export function HomePage() {
             subtitle="Smaller projects and team work"
           />
           <MoreWork projects={OTHER_PROJECTS} />
+        </Section>
+
+        <Section id="footprint" className="scroll-mt-16">
+          <SectionHeading
+            title="Where to verify"
+            subtitle="Statistics are left on the platforms, where they stay current"
+          />
+          <ul className="divide-y divide-border border-y border-border">
+            {PROFILES.map((p) => (
+              <li key={p.name} className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[9rem_1fr]">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  className="text-sm font-semibold underline-offset-4 hover:underline"
+                >
+                  {p.name}
+                </a>
+                <p className="text-sm text-muted-foreground">{p.shows}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="space-y-1 pt-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Activities, as stated on my résumé
+            </p>
+            <ul className="list-disc space-y-0.5 pl-5 text-sm text-muted-foreground">
+              {ACTIVITIES.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
         </Section>
 
         <Section id="skills" className="scroll-mt-16">
