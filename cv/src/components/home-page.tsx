@@ -19,6 +19,7 @@ import { IdentityStrip } from "@/components/identity-strip";
 import { FlagshipList } from "@/components/flagship-list";
 import { MoreWork } from "@/components/more-work";
 import { FLAGSHIP, OTHER_PROJECTS } from "@/data/projects";
+import { PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
 
 const INTRO_SEEN_KEY = "intro-seen";
 
@@ -236,6 +237,38 @@ export function HomePage() {
               </motion.div>
             ))}
           </div>
+        </Section>
+
+        <Section id="open-source" className="scroll-mt-16">
+          <SectionHeading
+            title="Open source"
+            subtitle={`${PR_COUNTS.merged} merged of ${PR_COUNTS.total} pull requests to existing projects`}
+            action={
+              <Button variant="ghost" size="sm" asChild className="shrink-0 text-sm font-medium">
+                <Link href="/open-source" className="inline-flex items-center gap-1">
+                  All contributions
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </Button>
+            }
+          />
+          <ul className="divide-y divide-border border-y border-border">
+            {PULL_REQUESTS.filter((p) => p.state === "merged")
+              .sort((a, b) => (b.ended ?? "").localeCompare(a.ended ?? ""))
+              .map((pr) => (
+                <li key={pr.repo + pr.number} className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[14rem_1fr]">
+                  <a
+                    href={prUrl(pr)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-0 truncate text-sm font-semibold underline-offset-4 hover:underline"
+                  >
+                    {pr.repo}#{pr.number}
+                  </a>
+                  <p className="min-w-0 text-sm text-muted-foreground">{pr.title}</p>
+                </li>
+              ))}
+          </ul>
         </Section>
 
         <Section id="projects" className="scroll-mt-16">

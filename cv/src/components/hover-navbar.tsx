@@ -10,6 +10,7 @@ import {
   FileTextIcon,
   CommandIcon,
   FlaskConicalIcon,
+  GitPullRequestIcon,
 } from "lucide-react";
 import { cn, scrollToSection } from "@/lib/utils";
 import {
@@ -54,6 +55,11 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
       name: "Work",
       icon: <BriefcaseIcon className="h-5 w-5" />,
       href: "#work",
+    },
+    {
+      name: "Open source",
+      icon: <GitPullRequestIcon className="h-5 w-5" />,
+      href: "/open-source",
     },
     {
       name: "Research",

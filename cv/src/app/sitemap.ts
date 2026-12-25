@@ -35,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/open-source`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
     ...["webmind", "hiring-intelligence-engine"].map((slug) => ({
       url: `${siteUrl}/work/${slug}`,
       changeFrequency: "monthly" as const,

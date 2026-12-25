@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import {
   BookOpenIcon,
   FlaskConicalIcon,
+  GitPullRequestIcon,
   HomeIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
   "/": HomeIcon,
+  "/open-source": GitPullRequestIcon,
   "/research": FlaskConicalIcon,
   "/blog": BookOpenIcon,
 };

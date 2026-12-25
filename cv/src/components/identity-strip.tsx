@@ -25,6 +25,8 @@ const DIMENSIONS: Dimension[] = [
   {
     label: "Collaboration",
     text: `${PR_COUNTS.merged} merged pull requests across ${PR_COUNTS.mergedRepositories} projects, including OneBusAway, plus GSSoC'26 and Hacktoberfest 2025 contributions.`,
+    href: "/open-source",
+    cta: "All contributions",
   },
 ];
 
