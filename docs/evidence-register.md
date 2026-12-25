@@ -140,3 +140,13 @@ Run on 25 Dec 2026, Python 3.13, fresh venv, `pip install -e ".[dev]"`, commit `
 ## 9. Résumé PDF
 
 `cv/public/Kowshik_T_G_Resume.pdf` was replaced on 25 Dec 2026 with the author's supplied `Kowshik_CV_AIML_a_.pdf` (byte-identical copy). That résumé still contains items this register marks **not verified or contradicted**: WebMind OpenTelemetry/Prometheus/Redis/Celery and the 156/35/51 test counts, HIE "350ms at p95" and "NDCG@10 of 9.6s", Resonance AI "50+ users", and the TourEase/MindCare wording. The website does not repeat them.
+
+## 10. Refinement pass, 25 Dec 2026
+
+- **Medium** (`src/data/writing.ts`): public profile page read 25 Dec 2026. 13 posts exist; 8 technical ones are shown. Excluded as non-technical or stubs: "As said.!!", "About learning, Machine Learning", "ML for TNBC detection" (93 words; the TNBC research claim is not verified), "Ahh, Mom s happy as my client..". Claps and responses are the public counts; reading time is Medium's estimate. Views and readers are author-dashboard only and not available, so none are shown. Order: claps, then responses, then date; not a Medium score. Only 8 relevant articles exist, so the list is not padded to 10.
+- **Problem solving** (`src/data/practice.ts`): LeetCode public GraphQL (445 solved: 152/235/58, contest rating 1393, 21 contests) and Codeforces public API (rating 1048, Newbie, 27 distinct accepted problems from 63 submissions, 5 rated contests), 25 Dec 2026. Static dated snapshot. No profile links are published on the site, by the author's request; handles are kept only here and in the data-source notes.
+- **Certificates:** NPTEL "Introduction to Machine Learning" (Jul–Sep 2025, certificate fetched; shows score 62, roll no. omitted from the site) and Udemy "Complete Data Science, Machine Learning, DL, NLP Bootcamp" (page title fetched; the CV says Krish Naik, the page excerpt does not name the instructor, so the site does not either). The CV's "NPTEL Elite" level is **not** shown by the certificate text I could extract, so it is not claimed.
+- **Community:** JSSATEB Alumni site footer credits "Kowshik T G" as designer and developer (live site, updated 30 Jul 2026). GDG JSSATE-B and VERVE 2024: no public evidence found (web search); shown as "stated on my résumé".
+- **Not included:** POLARIS Lunar Project (no repository or page found); TourEase as a standalone project (it is someone else's project; shown under open source).
+- **Closed, unmerged PRs** remain in `src/data/open-source.ts` and section 1 above; they are no longer rendered publicly.
+- **Favicon:** `src/app/favicon.ico` removed; no icon metadata is configured, so no tab icon is declared.

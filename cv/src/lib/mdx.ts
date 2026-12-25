@@ -1,11 +1,22 @@
-import { RESUME_DATA } from '@/data/resume-data';
+import { RANKED_ARTICLES } from '@/data/writing';
 import { BlogPost } from '@/components/blog-card';
 
 // Get all blog posts from RESUME_DATA
 export function getAllBlogPosts(): BlogPost[] {
   try {
     // Use the blogs array from RESUME_DATA
-    const blogPosts = RESUME_DATA.blogs;
+    const blogPosts: BlogPost[] = RANKED_ARTICLES.map((a) => ({
+      slug: a.url.split('/').pop() ?? a.title,
+      title: a.title,
+      date: a.published,
+      excerpt: a.topic,
+      externalUrl: a.url,
+      tags: [a.topic],
+      readingTime: `${a.readMinutes} min read`,
+      published: true,
+      clapCount: a.claps,
+      responseCount: a.responses,
+    }));
     
     // Filter for published posts and sort by date
     return blogPosts

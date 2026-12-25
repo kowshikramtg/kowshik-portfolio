@@ -10,16 +10,19 @@ import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { RESUME_DATA } from "@/data/resume-data";
 import { HoverNavbar } from "@/components/hover-navbar";
-import { BlogCard } from "@/components/blog-card";
+import { ArticleList } from "@/components/article-list";
+import { ProblemSolving } from "@/components/problem-solving";
+import { RecognitionGroup } from "@/components/recognition-list";
+import { CERTIFICATES, ACHIEVEMENTS, COMMUNITY } from "@/data/recognition";
+import { MEDIUM_URL } from "@/data/writing";
 import { InteractiveSkills } from "@/components/interactive-skills";
 import { HyperText } from "@/components/magicui/hyper-text";
 import { AboutMeMorph } from "@/components/about-me-morph";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { IdentityStrip } from "@/components/identity-strip";
 import { FlagshipList } from "@/components/flagship-list";
-import { MoreWork } from "@/components/more-work";
-import { FLAGSHIP, OTHER_PROJECTS } from "@/data/projects";
-import { ACTIVITIES, PROFILES } from "@/data/footprint";
+import { FLAGSHIP } from "@/data/projects";
+import { PROFILES } from "@/data/footprint";
 import { MILESTONES } from "@/data/research";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
@@ -113,8 +116,9 @@ const NameAnimation = () => {
 export function HomePage() {
   const commandLinks = [
     { url: "/", title: "Home" },
+    { url: "/work", title: "All work" },
     { url: "/research", title: "AI/ML Research" },
-    { url: "/blog", title: "Blog" },
+    { url: "/blog", title: "Writing" },
     ...RESUME_DATA.contact.social.map((social) => ({
       url: social.url,
       title: social.name,
@@ -209,37 +213,23 @@ export function HomePage() {
             subtitle="Three projects, each with its status and its limits"
           />
           <FlagshipList items={FLAGSHIP} />
+          <p className="pt-3">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+            >
+              More works
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </Section>
 
-        <Section id="blog" className="scroll-mt-16">
+        <Section id="problem-solving" className="scroll-mt-16">
           <SectionHeading
-            title="Technical Writing"
-            subtitle="Articles on machine learning, optimization and speech AI"
-            action={
-              <Button
-                variant="ghost"
-                size="sm"
-                asChild
-                className="shrink-0 text-sm font-medium"
-              >
-                <Link href="/blog" className="inline-flex items-center gap-1">
-                  View all
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </Button>
-            }
+            title="Problem solving"
+            subtitle="Algorithmic practice and contest participation"
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {RESUME_DATA.blogs.slice(0, 2).map((post) => (
-              <motion.div
-                key={post.slug}
-                className="h-full"
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              >
-                <BlogCard post={post} />
-              </motion.div>
-            ))}
-          </div>
+          <ProblemSolving />
         </Section>
 
         <Section id="research" className="scroll-mt-16">
@@ -271,10 +261,37 @@ export function HomePage() {
           </ul>
         </Section>
 
+        <Section id="blog" className="scroll-mt-16">
+          <SectionHeading
+            title="Technical writing"
+            subtitle="Articles on machine learning, optimization and speech AI, by public claps"
+            action={
+              <Button variant="ghost" size="sm" asChild className="shrink-0 text-sm font-medium">
+                <Link href="/blog" className="inline-flex items-center gap-1">
+                  Details
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </Button>
+            }
+          />
+          <ArticleList />
+          <p className="pt-2 text-xs text-muted-foreground">
+            Public Medium counts, read {new Date("2026-12-25T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.{" "}
+            <a
+              href={MEDIUM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
+            >
+              More writing on Medium
+            </a>
+          </p>
+        </Section>
+
         <Section id="open-source" className="scroll-mt-16">
           <SectionHeading
             title="Open source"
-            subtitle={`${PR_COUNTS.merged} merged of ${PR_COUNTS.total} pull requests to existing projects`}
+            subtitle={`${PR_COUNTS.merged} merged and ${PR_COUNTS.open} open pull requests to existing projects`}
             action={
               <Button variant="ghost" size="sm" asChild className="shrink-0 text-sm font-medium">
                 <Link href="/open-source" className="inline-flex items-center gap-1">
@@ -303,43 +320,15 @@ export function HomePage() {
           </ul>
         </Section>
 
-        <Section id="projects" className="scroll-mt-16">
+        <Section id="milestones" className="scroll-mt-16">
           <SectionHeading
-            title="More work"
-            subtitle="Smaller projects and team work"
+            title="Certificates, achievements and community"
+            subtitle="Each item links to its evidence, or says that none was found"
           />
-          <MoreWork projects={OTHER_PROJECTS} />
-        </Section>
-
-        <Section id="footprint" className="scroll-mt-16">
-          <SectionHeading
-            title="Where to verify"
-            subtitle="Statistics are left on the platforms, where they stay current"
-          />
-          <ul className="divide-y divide-border border-y border-border">
-            {PROFILES.map((p) => (
-              <li key={p.name} className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[9rem_1fr]">
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer me"
-                  className="text-sm font-semibold underline-offset-4 hover:underline"
-                >
-                  {p.name}
-                </a>
-                <p className="text-sm text-muted-foreground">{p.shows}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="space-y-1 pt-2">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              Activities, as stated on my résumé
-            </p>
-            <ul className="list-disc space-y-0.5 pl-5 text-sm text-muted-foreground">
-              {ACTIVITIES.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
+          <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+            <RecognitionGroup heading="Certificates" rows={CERTIFICATES} />
+            <RecognitionGroup heading="Achievements" rows={ACHIEVEMENTS} />
+            <RecognitionGroup heading="Leadership and community" rows={COMMUNITY} />
           </div>
         </Section>
 
@@ -372,6 +361,30 @@ export function HomePage() {
               </Card>
             ))}
           </div>
+        </Section>
+
+        <Section id="footprint" className="scroll-mt-16">
+          <SectionHeading title="Where to verify" />
+          <ul className="flex flex-wrap items-center gap-x-1 gap-y-2 border-y border-border py-3 text-sm">
+            {PROFILES.map((p, i) => (
+              <li key={p.name} className="flex items-center gap-1">
+                {i > 0 ? (
+                  <span aria-hidden="true" className="px-1 text-muted-foreground">
+                    ·
+                  </span>
+                ) : null}
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  title={p.shows}
+                  className="font-semibold underline-offset-4 hover:underline"
+                >
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </Section>
       </div>
 

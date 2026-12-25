@@ -193,7 +193,12 @@ export const PR_COUNTS = {
   merged: PULL_REQUESTS.filter((p) => p.state === "merged").length,
   closed: PULL_REQUESTS.filter((p) => p.state === "closed").length,
   open: PULL_REQUESTS.filter((p) => p.state === "open").length,
-  repositories: new Set(PULL_REQUESTS.map((p) => p.repo)).size,
+  /** Merged plus open: the pull requests the public site displays. */
+  shown: PULL_REQUESTS.filter((p) => p.state !== "closed").length,
+  /** Repositories among the displayed pull requests. */
+  repositories: new Set(
+    PULL_REQUESTS.filter((p) => p.state !== "closed").map((p) => p.repo),
+  ).size,
   mergedRepositories: new Set(
     PULL_REQUESTS.filter((p) => p.state === "merged").map((p) => p.repo),
   ).size,

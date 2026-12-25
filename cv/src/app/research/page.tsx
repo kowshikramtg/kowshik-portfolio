@@ -5,6 +5,8 @@ import { ExternalLink } from "@/components/case-study";
 import { MILESTONES } from "@/data/research";
 
 export default function ResearchPage() {
+  const ip = MILESTONES.find((m) => m.kind === "Copyright");
+  const paper = MILESTONES.find((m) => m.kind === "Paper");
   return (
     <main id="main" className="container mx-auto max-w-4xl space-y-12 px-4 pb-32 pt-10 sm:px-6 md:pt-14">
       <SiteNav />
@@ -16,47 +18,90 @@ export default function ResearchPage() {
           Research and intellectual property
         </h1>
         <p className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">
-          Formal milestones, kept apart from projects, with exactly what each
-          status means. Accepted is not published; registered is not granted
-          rights beyond registration.
+          An intellectual-property registration and a conference paper, kept
+          apart because they are different kinds of milestone. Accepted is not
+          published; registered is a registration, not a ruling on the work.
         </p>
       </header>
 
-      <section aria-labelledby="milestones-h" className="space-y-2">
-        <h2 id="milestones-h" className="text-xl font-bold tracking-tight">
-          Milestones
-        </h2>
-        <ol className="divide-y divide-border border-y border-border">
-          {MILESTONES.map((m) => (
-            <li key={m.id} className="space-y-3 py-6 first:pt-4">
-              <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
-                <StatusBadge status={m.status} />
-                <span>{m.kind}</span>
-              </p>
-              <h3 className="max-w-[60ch] text-lg font-semibold leading-snug">
-                {m.title}
-              </h3>
-              <p className="text-sm text-foreground/85">{m.statusNote}</p>
-              <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
-                {m.facts.map((f) => (
-                  <div key={f.label} className="min-w-0">
-                    <dt className="text-xs text-muted-foreground">{f.label}</dt>
-                    <dd className="font-medium">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="max-w-[68ch] text-xs leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">Evidence: </span>
-                {m.evidence}
-              </p>
-              <p className="max-w-[68ch] border-l-2 border-foreground/70 pl-3 text-xs leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">Limit: </span>
-                {m.limit}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {ip ? (
+        <section aria-labelledby="ip-h" className="space-y-3">
+          <div className="space-y-1">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Intellectual property
+            </p>
+            <h2 id="ip-h" className="text-xl font-bold tracking-tight">
+              Copyright registration
+            </h2>
+          </div>
+          <article className="space-y-4 border border-border border-l-4 border-l-foreground p-5">
+            <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+              <StatusBadge status={ip.status} />
+              <span>Copyright Office, Government of India</span>
+            </p>
+            <h3 className="text-lg font-semibold leading-snug">{ip.title}</h3>
+            <p className="text-sm text-foreground/85">{ip.statusNote}</p>
+            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
+              {ip.facts.map((f) => (
+                <div key={f.label} className="min-w-0">
+                  <dt className="text-xs text-muted-foreground">{f.label}</dt>
+                  <dd className="font-medium">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="max-w-[68ch] text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Evidence: </span>
+              {ip.evidence}{" "}
+              <ExternalLink href="/evidence/copyright-status.png">
+                View the status page capture
+              </ExternalLink>
+            </p>
+            <p className="max-w-[68ch] border-l-2 border-foreground/70 pl-3 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Limit: </span>
+              {ip.limit}
+            </p>
+          </article>
+        </section>
+      ) : null}
+
+      {paper ? (
+        <section aria-labelledby="paper-h" className="space-y-3">
+          <div className="space-y-1">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Research publication
+            </p>
+            <h2 id="paper-h" className="text-xl font-bold tracking-tight">
+              Conference paper
+            </h2>
+          </div>
+          <article className="space-y-4">
+            <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+              <StatusBadge status={paper.status} />
+              <span>IEEE ACOIT 2027</span>
+            </p>
+            <h3 className="max-w-[60ch] text-lg font-semibold leading-snug">
+              {paper.title}
+            </h3>
+            <p className="text-sm text-foreground/85">{paper.statusNote}</p>
+            <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+              {paper.facts.map((f) => (
+                <div key={f.label} className="min-w-0">
+                  <dt className="text-xs text-muted-foreground">{f.label}</dt>
+                  <dd className="font-medium">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="max-w-[68ch] text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Evidence: </span>
+              {paper.evidence}
+            </p>
+            <p className="max-w-[68ch] border-l-2 border-foreground/70 pl-3 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Limit: </span>
+              {paper.limit}
+            </p>
+          </article>
+        </section>
+      ) : null}
 
       <section aria-labelledby="speech-h" className="space-y-3">
         <h2 id="speech-h" className="text-xl font-bold tracking-tight">

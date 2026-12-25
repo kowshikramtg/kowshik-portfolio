@@ -14,25 +14,13 @@ export const PROFILES = [
     shows: "Published model recruiter-engine-minilm, with its model card and live download count.",
   },
   {
-    name: "LeetCode",
-    href: "https://leetcode.com/u/kowshik_t_g/",
-    shows: "Problem-solving record.",
-  },
-  {
-    name: "Codeforces",
-    href: "https://codeforces.com/profile/kowshik1618",
-    shows: "Contest participation and submissions.",
-  },
-  {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/kowshiktg/",
     shows: "Education and professional profile.",
   },
-] as const;
-
-/** Stated on the résumé; no external record was available to check them. */
-export const ACTIVITIES = [
-  "Technical core member, GDG JSSATE-B: workshops and mentoring.",
-  "Vice head, VERVE 2024, a college event at JSSATE.",
-  "Contributor to the JSSATEB Alumni website (jssatebalumni.com).",
+  {
+    name: "Medium",
+    href: "https://kowshiktg3014.medium.com/",
+    shows: "Technical articles.",
+  },
 ] as const;

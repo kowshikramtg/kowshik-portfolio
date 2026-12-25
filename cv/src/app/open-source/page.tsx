@@ -10,7 +10,7 @@ import {
 } from "@/data/open-source";
 import { RESUME_DATA } from "@/data/resume-data";
 
-const description = `${PR_COUNTS.total} pull requests to existing projects: ${PR_COUNTS.merged} merged, ${PR_COUNTS.closed} closed without merging, ${PR_COUNTS.open} open. Each links to the original PR.`;
+const description = `${PR_COUNTS.shown} pull requests to existing projects: ${PR_COUNTS.merged} merged and ${PR_COUNTS.open} open. Each links to the original PR.`;
 
 export const metadata: Metadata = {
   title: "Open-source contributions",
@@ -32,7 +32,6 @@ const byEnd = (a: { ended?: string; opened: string }, b: { ended?: string; opene
 export default function OpenSourcePage() {
   const merged = PULL_REQUESTS.filter((p) => p.state === "merged").sort(byEnd);
   const open = PULL_REQUESTS.filter((p) => p.state === "open");
-  const closed = PULL_REQUESTS.filter((p) => p.state === "closed").sort(byEnd);
 
   return (
     <main id="main" className="container mx-auto max-w-4xl space-y-12 px-4 pb-32 pt-10 sm:px-6 md:pt-14">
@@ -46,14 +45,13 @@ export default function OpenSourcePage() {
         </h1>
         <p className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">
           Changes to codebases I did not start, reviewed by their maintainers.
-          Only merged pull requests count as accepted work; the rest are listed
-          below with what happened to them.
+          Only merged pull requests count as accepted work; open ones are shown
+          separately.
         </p>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border py-4 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border py-4 sm:grid-cols-3">
           {[
             ["Merged", PR_COUNTS.merged],
             ["Open", PR_COUNTS.open],
-            ["Closed, not merged", PR_COUNTS.closed],
             ["Repositories", PR_COUNTS.repositories],
           ].map(([label, n]) => (
             <div key={label}>
@@ -125,21 +123,6 @@ export default function OpenSourcePage() {
           </ul>
         </section>
       )}
-
-      <section aria-labelledby="closed-h" className="space-y-1">
-        <h2 id="closed-h" className="text-xl font-bold tracking-tight">
-          Closed, not merged ({closed.length})
-        </h2>
-        <p className="max-w-[62ch] pb-1 text-sm text-muted-foreground">
-          Shown for completeness. These were not accepted and are not counted
-          above.
-        </p>
-        <ul className="divide-y divide-border border-y border-border">
-          {closed.map((pr) => (
-            <PrCompact key={pr.repo + pr.number} pr={pr} />
-          ))}
-        </ul>
-      </section>
     </main>
   );
 }

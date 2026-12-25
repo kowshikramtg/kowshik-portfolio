@@ -177,4 +177,15 @@ export const OTHER_PROJECTS: OtherProject[] = [
       { label: "GitHub", href: "https://github.com/kowshikramtg/TypeIt" },
     ],
   },
+  {
+    title: "Tasks",
+    description:
+      "Mobile-first progressive web app for tasks, reminders and deadlines. Data stays on the device in IndexedDB.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "IndexedDB"],
+    status: "implemented",
+    links: [
+      { label: "Live", href: "https://tasks-beryl-five.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/kowshikramtg/Tasks" },
+    ],
+  },
 ];

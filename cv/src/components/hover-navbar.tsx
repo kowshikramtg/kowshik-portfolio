@@ -75,7 +75,7 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
 
   // Further sections, reachable from the command menu.
   const moreSections = [
-    { name: "More work", href: "#projects" },
+    { name: "More work", href: "/work" },
     { name: "Skills", href: "#skills" },
     { name: "Education", href: "#education" },
   ];
@@ -225,7 +225,8 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
                 key={item.name}
                 onSelect={() => {
                   setOpen(false);
-                  scrollToSection(item.href.substring(1));
+                  if (item.href.startsWith("/")) router.push(item.href);
+                  else scrollToSection(item.href.substring(1));
                 }}
               >
                 <span className="pl-7">{item.name}</span>

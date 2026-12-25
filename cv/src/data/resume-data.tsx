@@ -1,4 +1,4 @@
-import { BookOpen, BrainCircuit, Code2, Trophy } from "lucide-react";
+import { BookOpen, BrainCircuit } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 
 export const RESUME_DATA = {
@@ -45,16 +45,6 @@ Reach me at [kowshik1618@gmail.com](mailto:kowshik1618@gmail.com).
         icon: BrainCircuit,
       },
       {
-        name: "LeetCode",
-        url: "https://leetcode.com/u/kowshik_t_g/",
-        icon: Code2,
-      },
-      {
-        name: "Codeforces",
-        url: "https://codeforces.com/profile/kowshik1618",
-        icon: Trophy,
-      },
-      {
         name: "Medium",
         url: "https://kowshiktg3014.medium.com/",
         icon: BookOpen,
@@ -76,34 +66,5 @@ Reach me at [kowshik1618@gmail.com](mailto:kowshik1618@gmail.com).
     "Data: SQLite, PostgreSQL, MongoDB, MySQL, Redis",
     "Frontend: TypeScript, React, Next.js, Svelte, React Native",
     "Tools: Docker, Git, Hugging Face, Vercel",
-  ],
-  blogs: [
-    {
-      slug: "optimizers",
-      title: "Optimizers in Machine Learning and DL",
-      date: "2026-11-09",
-      excerpt:
-        "A small neural-network walkthrough of backpropagation and how SGD, momentum, RMSProp and Adam update model parameters.",
-      externalUrl: "https://kowshiktg3014.medium.com/optimizers-b313185dd432",
-      tags: ["Neural Networks", "Backpropagation", "Optimization"],
-      readingTime: "Article",
-      clapCount: 100,
-      responseCount: 1,
-      published: true,
-    },
-    {
-      slug: "bunking-classes-keeping-minimal-required-attendance",
-      title: "Bunking Classes: Keeping Minimal Required Attendance",
-      date: "2025-12-15",
-      excerpt:
-        "I built an attendance calculator that works out how many classes can be missed while keeping the required attendance percentage.",
-      externalUrl:
-        "https://kowshiktg3014.medium.com/bunking-classes-keeping-minimal-required-attendance-82098105ec2e",
-      tags: ["Software Engineering", "React", "Web Development"],
-      readingTime: "Article",
-      clapCount: 0,
-      responseCount: 0,
-      published: true,
-    },
   ],
 } as const;
