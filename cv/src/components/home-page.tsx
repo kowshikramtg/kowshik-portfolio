@@ -25,7 +25,7 @@ import { FLAGSHIP } from "@/data/projects";
 import { PROFILES } from "@/data/footprint";
 import { MILESTONES } from "@/data/research";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
+import { HOME_FEATURED, PR_COUNTS, PULL_REQUESTS, prUrl } from "@/data/open-source";
 
 const INTRO_SEEN_KEY = "intro-seen";
 
@@ -264,17 +264,17 @@ export function HomePage() {
         <Section id="blog" className="scroll-mt-16">
           <SectionHeading
             title="Technical writing"
-            subtitle="Articles on machine learning, optimization and speech AI, by public claps"
+            subtitle="Top three by public claps"
             action={
               <Button variant="ghost" size="sm" asChild className="shrink-0 text-sm font-medium">
                 <Link href="/blog" className="inline-flex items-center gap-1">
-                  Details
+                  More writing
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </Link>
               </Button>
             }
           />
-          <ArticleList />
+          <ArticleList limit={3} />
           <p className="pt-2 text-xs text-muted-foreground">
             Public Medium counts, read {new Date("2026-12-25T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.{" "}
             <a
@@ -283,7 +283,7 @@ export function HomePage() {
               rel="noopener noreferrer"
               className="font-medium text-foreground underline underline-offset-4 hover:no-underline"
             >
-              More writing on Medium
+              Medium profile
             </a>
           </p>
         </Section>
@@ -302,8 +302,8 @@ export function HomePage() {
             }
           />
           <ul className="divide-y divide-border border-y border-border">
-            {PULL_REQUESTS.filter((p) => p.state === "merged")
-              .sort((a, b) => (b.ended ?? "").localeCompare(a.ended ?? ""))
+            {HOME_FEATURED.map((f) => PULL_REQUESTS.find((p) => p.repo === f.repo && p.number === f.number))
+              .filter((pr): pr is NonNullable<typeof pr> => pr !== undefined && pr.state === "merged")
               .map((pr) => (
                 <li key={pr.repo + pr.number} className="grid gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[14rem_1fr]">
                   <a
@@ -314,7 +314,7 @@ export function HomePage() {
                   >
                     {pr.repo}#{pr.number}
                   </a>
-                  <p className="min-w-0 text-sm text-muted-foreground">{pr.title}</p>
+                  <p className="line-clamp-2 min-w-0 text-sm text-muted-foreground">{pr.summary}</p>
                 </li>
               ))}
           </ul>
@@ -322,10 +322,9 @@ export function HomePage() {
 
         <Section id="milestones" className="scroll-mt-16">
           <SectionHeading
-            title="Certificates, achievements and community"
-            subtitle="Each item links to its evidence, or says that none was found"
+            title="Credentials and community"
           />
-          <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-5 md:grid-cols-3">
             <RecognitionGroup heading="Certificates" rows={CERTIFICATES} />
             <RecognitionGroup heading="Achievements" rows={ACHIEVEMENTS} />
             <RecognitionGroup heading="Leadership and community" rows={COMMUNITY} />

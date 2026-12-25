@@ -188,6 +188,13 @@ export const PULL_REQUESTS: PullRequest[] = [
   },
 ];
 
+/** Merged pull requests previewed on the homepage; the full record is /open-source. */
+export const HOME_FEATURED: ReadonlyArray<{ repo: string; number: number }> = [
+  { repo: "OneBusAway/wayfinder", number: 786 },
+  { repo: "OneBusAway/wayfinder", number: 652 },
+  { repo: "Suhani1234-5/TourEase", number: 610 },
+];
+
 export const PR_COUNTS = {
   total: PULL_REQUESTS.length,
   merged: PULL_REQUESTS.filter((p) => p.state === "merged").length,

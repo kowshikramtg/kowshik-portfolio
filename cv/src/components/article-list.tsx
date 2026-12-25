@@ -9,10 +9,16 @@ const fmt = (iso: string) =>
   });
 
 function Metrics({ a }: { a: Article }) {
+  const parts = [
+    a.claps > 0 ? `${a.claps} ${a.claps === 1 ? "clap" : "claps"}` : null,
+    a.responses > 0
+      ? `${a.responses} ${a.responses === 1 ? "response" : "responses"}`
+      : null,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
   return (
     <p className="font-mono text-xs tabular-nums text-muted-foreground sm:text-right">
-      {a.claps} {a.claps === 1 ? "clap" : "claps"} · {a.responses}{" "}
-      {a.responses === 1 ? "response" : "responses"}
+      {parts.join(" · ")}
     </p>
   );
 }

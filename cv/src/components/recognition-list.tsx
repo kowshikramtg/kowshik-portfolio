@@ -33,16 +33,16 @@ export function RecognitionGroup({
       </h3>
       <ul className="divide-y divide-border border-y border-border">
         {rows.map((r) => (
-          <li key={r.title} className="space-y-0.5 py-2.5">
+          <li key={r.title} className="space-y-0.5 py-2">
             <p className="text-sm font-medium leading-snug">{r.title}</p>
-            <p className="text-xs text-muted-foreground">
-              {r.org} · {r.date}
+            <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+              <span>
+                {r.org}
+                {r.date ? ` · ${r.date}` : ""}
+              </span>
+              <RowLink row={r} />
+              {r.note ? <span className="italic">{r.note}</span> : null}
             </p>
-            <p className="text-xs text-muted-foreground">
-              {r.detail}
-              {r.note ? <em className="not-italic"> {r.note}</em> : null}
-            </p>
-            <RowLink row={r} />
           </li>
         ))}
       </ul>
