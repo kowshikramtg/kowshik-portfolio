@@ -103,6 +103,7 @@ Internal inconsistency to avoid repeating: `final_report.md` says RTF "1.4–1.6
 | Downloads | — | HF API 2026-12-25: **325 all-time**, 16 last 30 days, 5 likes. "298+" is consistent as a floor. Shown as a dated snapshot, not a live statistic |
 | **350 ms p95 ranking latency** | — | **not verified** — no latency measurement or log in repo. Not published |
 | **"NDCG@10 of 9.6s retrieval"** | — | **not verified, malformed** (NDCG is unitless; 9.6 s is a time). No evaluation log. Not published |
+| Pipeline uses the fine-tuned model | — | **No.** `ai/semantic_alignment/engine.py` loads base `all-MiniLM-L6-v2`; the README says fine-tuned. Site states this. |
 | 8.5K samples are "recruiter-domain" | — | training data not in repo; stated as "8,500 training pairs (per model card)" |
 
 ## 5. Research, IP and affiliations
@@ -132,5 +133,5 @@ WebMind, Recruiter-Engine, resonance_ai (1 star; CV: "50+ users" — **not verif
 
 ## 8. Test execution (WebMind)
 
-Run on 25 Dec 2026, Python 3.13, fresh venv, `pip install -e ".[dev]"`, commit `013444a`: `pytest -m security`: **259 passed, 3 skipped** (the 3 skips are POSIX-only filesystem capability tests on Windows; CI runs them on Linux), 130 s. Full-suite result is recorded in the WebMind checkpoint commit.
+Run on 25 Dec 2026, Python 3.13, fresh venv, `pip install -e ".[dev]"`, commit `013444a`: `pytest -m security`: **259 passed, 3 skipped** (the 3 skips are POSIX-only filesystem capability tests on Windows; CI runs them on Linux), 130 s. Full suite (`pytest -q`): **758 passed, 46 skipped, 0 failed** of 804 collected, 473 s. JavaScript tests were counted (35) but not executed (no space for `npm install` on the build drive).
 

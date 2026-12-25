@@ -13,7 +13,7 @@ interface NodeProps {
   className?: string;
 }
 
-function Node({ title, detail, status, proposed, className }: NodeProps) {
+export function Node({ title, detail, status, proposed, className }: NodeProps) {
   return (
     <li
       className={cn(
@@ -29,7 +29,7 @@ function Node({ title, detail, status, proposed, className }: NodeProps) {
   );
 }
 
-function Arrow({ proposed }: { proposed?: boolean }) {
+export function Arrow({ proposed }: { proposed?: boolean }) {
   return (
     <span
       aria-hidden="true"
@@ -44,7 +44,7 @@ function Arrow({ proposed }: { proposed?: boolean }) {
   );
 }
 
-function Stage({ label, children }: { label: string; children: ReactNode }) {
+export function Stage({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
       <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

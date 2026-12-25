@@ -64,8 +64,8 @@ export const FLAGSHIP: Flagship[] = [
     status: ["implemented", "tested"],
     facts: [
       {
-        label: "Python tests collected / security-gate tests passed",
-        value: "804 / 259",
+        label: "Python tests passed, of 804 collected (0 failed)",
+        value: "758 · security gate 259",
         source: "pytest, 25 Dec 2026",
       },
       {
@@ -82,6 +82,7 @@ export const FLAGSHIP: Flagship[] = [
     caveat:
       "Alpha. No load testing, and no telemetry or Prometheus metrics yet; the audit log is the observability surface.",
     repo: "https://github.com/kowshikramtg/WebMind",
+    page: "/work/webmind",
   },
   {
     slug: "hiring-intelligence-engine",
@@ -111,6 +112,7 @@ export const FLAGSHIP: Flagship[] = [
     caveat:
       "No ranking-quality or latency benchmark has been recorded, so none is claimed.",
     repo: "https://github.com/kowshikramtg/Recruiter-Engine",
+    page: "/work/hiring-intelligence-engine",
   },
 ];
 
