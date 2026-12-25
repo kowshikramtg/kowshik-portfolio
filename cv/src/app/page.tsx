@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { RESUME_DATA } from "@/data/resume-data";
-import { getRepositories } from "@/lib/github";
 import { HomePage } from "@/components/home-page";
-
-export const revalidate = 21600; // 6 hours: keeps GitHub star counts fresh
 
 const siteUrl = RESUME_DATA.personalWebsiteUrl;
 
@@ -33,13 +30,13 @@ const person = {
     addressCountry: "IN",
   },
   knowsAbout: [
-    "Artificial Intelligence",
+    "Speech AI",
+    "Indic-language AI",
     "Machine Learning",
     "Large Language Models",
-    "Agentic AI",
-    "Speech AI",
     "Backend Engineering",
-    "Software Engineering",
+    "AI Infrastructure",
+    "Open Source",
   ],
   sameAs: RESUME_DATA.contact.social.map((social) => social.url),
 };
@@ -69,16 +66,14 @@ const structuredData = {
     : [person],
 };
 
-export default async function Page() {
-  const repositories = await getRepositories(RESUME_DATA.open_source);
-
+export default function Page() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <HomePage initialRepos={repositories} />
+      <HomePage />
     </>
   );
 }

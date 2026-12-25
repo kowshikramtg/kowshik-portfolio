@@ -57,7 +57,12 @@ export function AuthorInfo() {
               asChild
               title={social.name}
             >
-              <a href={social.url} target="_blank" rel="noopener noreferrer">
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+              >
                 <social.icon className="size-4" />
               </a>
             </Button>

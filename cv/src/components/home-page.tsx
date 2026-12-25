@@ -4,23 +4,21 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { MailIcon, ArrowRight, FileDown, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { RESUME_DATA } from "@/data/resume-data";
-import { ProjectCard } from "@/components/project-card";
-import { FeaturedRepos } from "@/components/featured-repo";
-import { PublishedWorkSection } from "@/components/published-work";
-import { AchievementsNewsSection } from "@/components/achievements-news";
 import { HoverNavbar } from "@/components/hover-navbar";
 import { BlogCard } from "@/components/blog-card";
-import { WorkTimeline } from "@/components/work-timeline";
 import { InteractiveSkills } from "@/components/interactive-skills";
 import { HyperText } from "@/components/magicui/hyper-text";
 import { AboutMeMorph } from "@/components/about-me-morph";
 import { SectionHeading } from "@/components/ui/section-heading";
-import type { Repository } from "@/lib/github";
+import { IdentityStrip } from "@/components/identity-strip";
+import { FlagshipList } from "@/components/flagship-list";
+import { MoreWork } from "@/components/more-work";
+import { FLAGSHIP, OTHER_PROJECTS } from "@/data/projects";
 
 const INTRO_SEEN_KEY = "intro-seen";
 
@@ -108,36 +106,7 @@ const NameAnimation = () => {
   );
 };
 
-// Fallback for when the server-side GitHub fetch came back empty (e.g. rate limited)
-function useRepositories(initialRepos: Repository[]) {
-  const [repos, setRepos] = useState(initialRepos);
-  const [loading, setLoading] = useState(initialRepos.length === 0);
-
-  useEffect(() => {
-    if (initialRepos.length > 0) return;
-    let cancelled = false;
-    Promise.all(
-      RESUME_DATA.open_source.map((url) =>
-        fetch(url.replace("https://github.com", "https://api.github.com/repos"))
-          .then((res) => (res.ok ? res.json() : null))
-          .catch(() => null),
-      ),
-    ).then((results) => {
-      if (cancelled) return;
-      setRepos(results.filter(Boolean));
-      setLoading(false);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [initialRepos]);
-
-  return { repos, loading };
-}
-
-export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
-  const { repos, loading } = useRepositories(initialRepos);
-
+export function HomePage() {
   const commandLinks = [
     { url: "/", title: "Home" },
     { url: "/research", title: "AI/ML Research" },
@@ -164,69 +133,41 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
               {RESUME_DATA.about}
             </p>
             <nav
-              aria-label="Contact and social links"
-              className="flex flex-wrap gap-1.5 pt-1 print:hidden"
+              aria-label="Profiles and contact"
+              className="flex flex-wrap gap-1.5 pt-2 print:hidden"
             >
-              {RESUME_DATA.contact.email ? (
+              {[
+                ...RESUME_DATA.contact.social
+                  .filter((social) => social.name !== "Medium")
+                  .map((social) => ({
+                    label: social.name,
+                    href: social.url,
+                    external: true,
+                  })),
+                {
+                  label: "Email",
+                  href: `mailto:${RESUME_DATA.contact.email}`,
+                  external: false,
+                },
+                { label: "CV", href: RESUME_DATA.resumeUrl, external: true },
+              ].map((link) => (
                 <Button
-                  className="size-9"
+                  key={link.label}
                   variant="outline"
-                  size="icon"
+                  size="sm"
+                  className="h-8 px-2.5 text-xs"
                   asChild
                 >
                   <a
-                    href={`mailto:${RESUME_DATA.contact.email}`}
-                    aria-label="Email"
-                    title="Email"
+                    href={link.href}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer me" }
+                      : {})}
                   >
-                    <MailIcon className="size-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.social.map((social) => (
-                <Button
-                  key={social.name}
-                  className="size-9"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    aria-label={social.name}
-                    title={social.name}
-                  >
-                    <social.icon className="size-4" />
+                    {link.label}
                   </a>
                 </Button>
               ))}
-              <Button
-                variant="outline"
-                className="flex h-9 items-center gap-2"
-                asChild
-              >
-                <a
-                  href={RESUME_DATA.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download CV (PDF)"
-                >
-                  <FileDown className="size-4" />
-                  <span>CV</span>
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                className="flex h-9 items-center gap-2"
-                asChild
-              >
-                <Link href="/blog">
-                  <BookOpen className="size-4" />
-                  <span>Blog</span>
-                </Link>
-              </Button>
             </nav>
             <div className="hidden flex-col gap-x-1 font-mono text-sm text-muted-foreground print:flex">
               {RESUME_DATA.contact.email ? (
@@ -251,28 +192,20 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
 
         <Section id="about" className="scroll-mt-16">
           <SectionHeading title="About" />
-          <p className="text-pretty font-mono text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-[62ch] text-pretty font-mono text-sm leading-relaxed text-muted-foreground">
             {RESUME_DATA.summary}
           </p>
+          <IdentityStrip />
           <AboutMeMorph />
         </Section>
 
         <Section id="work" className="scroll-mt-16">
-          <SectionHeading title="Experience & Contributions" />
-          <WorkTimeline experiences={RESUME_DATA.work} />
+          <SectionHeading
+            title="Selected work"
+            subtitle="Three projects, each with its status and its limits"
+          />
+          <FlagshipList items={FLAGSHIP} />
         </Section>
-
-        <FeaturedRepos
-          repositories={repos}
-          title="Open Source"
-          loading={loading}
-        />
-
-        <PublishedWorkSection publications={RESUME_DATA.publications} />
-
-        {RESUME_DATA.achievements.length > 0 && (
-          <AchievementsNewsSection achievements={RESUME_DATA.achievements} />
-        )}
 
         <Section id="blog" className="scroll-mt-16">
           <SectionHeading
@@ -305,19 +238,12 @@ export function HomePage({ initialRepos }: { initialRepos: Repository[] }) {
           </div>
         </Section>
 
-        <Section id="projects" className="print-force-new-page scroll-mt-16">
-          <SectionHeading title="Selected Projects" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2">
-            {RESUME_DATA.researchProjects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                title={project.title}
-                description={project.description}
-                tags={project.techStack}
-                link={"link" in project ? project.link.href : undefined}
-              />
-            ))}
-          </div>
+        <Section id="projects" className="scroll-mt-16">
+          <SectionHeading
+            title="More work"
+            subtitle="Smaller projects and team work"
+          />
+          <MoreWork projects={OTHER_PROJECTS} />
         </Section>
 
         <Section id="skills" className="scroll-mt-16">

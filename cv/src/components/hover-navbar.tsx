@@ -7,8 +7,6 @@ import {
   HomeIcon,
   BookOpenIcon,
   BriefcaseIcon,
-  GraduationCapIcon,
-  CodeIcon,
   FileTextIcon,
   CommandIcon,
   FlaskConicalIcon,
@@ -44,6 +42,7 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
+  // Pill navigation: the sections and pages worth one tap from anywhere.
   const navItems = [
     { name: "Home", icon: <HomeIcon className="h-5 w-5" />, href: "#top" },
     {
@@ -66,16 +65,13 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
       icon: <BookOpenIcon className="h-5 w-5" />,
       href: "/blog",
     },
-    {
-      name: "Projects",
-      icon: <CodeIcon className="h-5 w-5" />,
-      href: "#projects",
-    },
-    {
-      name: "Education",
-      icon: <GraduationCapIcon className="h-5 w-5" />,
-      href: "#education",
-    },
+  ];
+
+  // Further sections, reachable from the command menu.
+  const moreSections = [
+    { name: "More work", href: "#projects" },
+    { name: "Skills", href: "#skills" },
+    { name: "Education", href: "#education" },
   ];
 
   // Highlight the section currently crossing the middle of the viewport
@@ -216,6 +212,17 @@ export function HoverNavbar({ links = [] }: NavbarProps) {
                   {item.icon}
                   <span>{item.name}</span>
                 </div>
+              </CommandItem>
+            ))}
+            {moreSections.map((item) => (
+              <CommandItem
+                key={item.name}
+                onSelect={() => {
+                  setOpen(false);
+                  scrollToSection(item.href.substring(1));
+                }}
+              >
+                <span className="pl-7">{item.name}</span>
               </CommandItem>
             ))}
           </CommandGroup>
